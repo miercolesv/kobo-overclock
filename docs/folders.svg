@@ -22,7 +22,7 @@
   <text x="40" y="52" font-size="16" font-weight="600" fill="#1F2328">Your download (unzipped)</text>
 
   <use href="#folder" x="40" y="72" width="22" height="18"/>
-  <text x="70" y="86" font-size="14" fill="#1F2328">kobo-clara-overclock-main</text>
+  <text x="70" y="86" font-size="14" fill="#1F2328">kobo-clara-overclock</text>
   <use href="#folder" x="64" y="104" width="22" height="18"/>
   <text x="94" y="118" font-size="14" fill="#1F2328">install</text>
 

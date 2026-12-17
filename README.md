@@ -12,7 +12,7 @@ Makes the Kobo Clara BW (2024) **up to 30% faster**, from 1 GHz to about 1.3 GHz
 
 ## Install
 
-1. Download this repository (**Code → Download ZIP**) and unzip it.
+1. Download **kobo-clara-overclock-v1.0.zip** from [Releases](../../releases/latest) and unzip it.
 2. Connect the reader by USB and turn on **show hidden files** on your computer:
    Windows *View → Show → Hidden items* · macOS **Cmd + Shift + .** · Linux **Ctrl + H**
 3. Copy the two highlighted items into the reader's `.adds` folder:
