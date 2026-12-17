@@ -1,71 +1,70 @@
 # Kobo Clara BW overclock
 
-Make the Kobo Clara BW up to **30% faster**. The processor normally tops out at 1 GHz. This raises it to about 1.3 GHz.
+Makes the Kobo Clara BW (2024) **up to 30% faster**, from 1 GHz to about 1.3 GHz. The extra speed is used only when the reader is busy. When idle it slows down as before.
 
-The extra speed is only used when the reader is busy, like opening a book or turning pages in a heavy PDF. When it's idle, it slows down to 600 MHz just like before.
+> Unofficial, use at your own risk. Nothing on the reader's system is changed. Delete the files and restart to undo it.
 
-> **Use at your own risk.** This is unofficial and not supported by Kobo. It changes nothing on the reader's system: it is a few files you can delete at any time. Delete them and restart, and the reader is back to normal.
+## You need
 
-## What you need
-
-- A **Kobo Clara BW** from 2024 (model N365). Not the Clara Colour, Clara HD or Clara 2E.
-- Firmware **4.46.23852**. Check it under *Settings → Device information*. It does nothing on any other version.
-- **KOReader** installed.
-- A USB cable and a computer.
-- This repository: click **Code → Download ZIP** and unzip it.
+- Kobo Clara BW (model N365) on firmware **4.46.23852**
+- **KOReader**
+- A USB cable
 
 ## Install
 
-1. **Connect the reader to your computer** with USB and choose to connect when the reader asks. It shows up as a drive called KOBOeReader.
+1. Download this repository (**Code → Download ZIP**) and unzip it.
+2. Connect the reader by USB and turn on **show hidden files** on your computer:
+   Windows *View → Show → Hidden items* · macOS **Cmd + Shift + .** · Linux **Ctrl + H**
+3. Copy the two highlighted items into the reader's `.adds` folder:
 
-2. **Show hidden folders.** The folder you need starts with a dot, so it's hidden.
-   - Windows: in File Explorer, *View → Show → Hidden items*.
-   - macOS: in Finder, press **Cmd + Shift + .** (period).
-   - Linux: press **Ctrl + H** in the file manager.
+   ![Copy install/clara_oc into .adds, and 2-clara-oc.lua into .adds/koreader/patches](docs/folders.svg)
 
-3. **Copy two things** from the unzipped download onto the reader. Copy only these two items, not a whole `.adds` folder: on a Mac that could replace the reader's `.adds` folder and remove KOReader.
+4. Eject the reader, restart it and open KOReader. It turns on 30 seconds later.
 
-   | From the download | To the reader |
-   |---|---|
-   | the folder `install/clara_oc` | into `.adds` (so you get `.adds/clara_oc`) |
-   | the file `install/koreader/patches/2-clara-oc.lua` | into `.adds/koreader/patches` (create the `patches` folder if it doesn't exist) |
+Copy the two items one by one. Don't drag a whole `.adds` folder onto the reader: on a Mac that can replace the existing one and remove KOReader.
 
-4. **Eject the reader** safely, unplug it and **restart it**.
+## Change the speed
 
-5. **Open KOReader** and wait 30 seconds. That's it.
+Open `.adds/clara_oc/enabled` in a text editor, change the number, save, and restart the reader.
 
-To check it's running, connect the reader again and open `.adds/clara_oc/log.txt`. It should say `loaded at 1266000 kHz`.
+- `1266000`: default, +27%
+- `1300000`: +30%, worked on the developer's reader
+- `1303000`: the highest that reader accepted
 
-## Choosing the speed
+## Turn it off
 
-The speed is set in the file `.adds/clara_oc/enabled`. Open it with any text editor. It contains one number in kHz:
+Delete `.adds/clara_oc/enabled` and restart. To remove it completely, also delete the `.adds/clara_oc` folder and `.adds/koreader/patches/2-clara-oc.lua`.
 
-| Number | Speed | |
-|---|---|---|
-| `1266000` | 1266 MHz, +27% | Default. A speed Kobo uses on the Clara Colour. |
-| `1300000` | 1300 MHz, +30% | Worked on the reader this was developed on. |
-| `1303000` | 1303 MHz, +30% | The highest that reader accepted. 1304 and up were refused. |
+<details>
+<summary><b>Is it working?</b></summary>
 
-Every chip is a little different. If you raise it and the reader misbehaves, go back to `1266000`. Save the file and restart the reader to apply a new speed. To test a speed properly first, see [Test your speed](#test-your-speed-optional) below.
+Connect the reader and open `.adds/clara_oc/log.txt`. It should say `loaded at 1266000 kHz` (or your speed).
 
-## Turn it off or remove it
+</details>
 
-- **Turn off:** delete the file `.adds/clara_oc/enabled` and restart the reader.
-- **Remove:** delete the folder `.adds/clara_oc` and the file `.adds/koreader/patches/2-clara-oc.lua`, then restart.
+<details>
+<summary><b>What if something goes wrong?</b></summary>
 
-## Good to know
+- **The reader freezes:** hold the power button until it turns off, then turn it on. It starts normally. Lower the speed or turn it off.
+- **It turned itself off:** after three restarts in a row within ten minutes of loading, it stops and writes why in `log.txt`. Rename `disabled-after-unfinished-starts` back to `enabled` to try again.
+- **It gets warm:** above 60 °C it drops back to 1 GHz until it cools below 55 °C.
 
-- **It starts with KOReader.** After you turn on the reader, it activates about 30 seconds after you first open KOReader. If you only read in Kobo's own reading app, nothing changes.
-- **It protects itself from heat.** Above 60 °C it holds the processor at 1 GHz until it cools below 55 °C. In testing the reader stayed around 27 °C.
-- **It switches itself off if something goes wrong.** If the reader restarts three times in a row within ten minutes of loading the overclock, it stops loading it and writes why in `log.txt`. To turn it back on, rename `disabled-after-unfinished-starts` to `enabled`.
-- **If the reader freezes,** hold the power button until it turns off, then turn it on again. It starts normally. Lower the speed, or delete `enabled`.
-- **Why not faster?** The Clara Colour's settings go up to 2 GHz, but the Clara BW's chip refuses anything above about 1.3 GHz.
-- **Firmware updates.** After a Kobo update the overclock simply does nothing, because it only runs on firmware 4.46.23852. It needs a new version for each firmware.
-- **Battery.** At idle it runs at the same 600 MHz as before. When busy it runs faster, at a slightly higher voltage.
+</details>
 
-## Test your speed (optional)
+<details>
+<summary><b>Good to know</b></summary>
 
-This checks that your chip really runs a speed and calculates correctly at it, for a full minute. It needs a terminal and KOReader's SSH server: *KOReader → Settings → Network → SSH server*. macOS and Linux work as they are; on Windows, use WSL. Run these in the unzipped folder, with your reader's IP address and the SSH port KOReader uses (often 2222):
+- It starts when you open KOReader. Kobo's own reading app alone runs at normal speed.
+- After a Kobo firmware update it does nothing until a new version is made.
+- The chip refuses speeds above about 1.3 GHz, so faster isn't possible.
+- When idle it uses the same 600 MHz as before.
+
+</details>
+
+<details>
+<summary><b>Test your speed first (optional, needs SSH)</b></summary>
+
+This runs a one-minute check at a speed you choose. Turn on *KOReader → Settings → Network → SSH server*, then in a terminal inside the unzipped folder (Windows: use WSL), with your reader's IP address and SSH port:
 
 ```sh
 KOBO=192.168.1.50
@@ -74,21 +73,13 @@ ssh -T -p "$PORT" "root@$KOBO" 'cat > /tmp/clara_oc.ko' < dist/clara_oc.ko
 ssh -T -p "$PORT" "root@$KOBO" "sh -s -- 1300000 02fecd83e5aea19a1d4f0e4076cfee72ed374e39c451b68d0699e228c447fcc1" < tools/oc-test.sh
 ```
 
-Change `1300000` to the speed you want to test. Keep the reader awake and stay with it.
+- `Passed` means your reader handles that speed.
+- `the clock did not change` or `Checksum mismatch` means it's too high. Try a lower speed.
 
-| What it says | What it means |
-|---|---|
-| `Passed: ... with matching checksums` | Your reader handles this speed. |
-| `the clock did not change` | Your chip refuses this speed. Use a lower one. |
-| `Checksum mismatch` | The chip made calculation errors. Use a lower one. |
-| The reader freezes | Hold the power button until it turns off, then turn it on. Use a lower speed. |
+The reader goes back to normal after each test.
 
-After every test, the reader goes back to normal on its own.
+</details>
 
-## More details
+## More
 
-[docs/how-it-works.md](docs/how-it-works.md) explains how it works, what was tested and how to build it yourself. The source code is in [module](module).
-
-## License
-
-GPL-2.0. See [LICENSE](LICENSE).
+How it works, test results and building from source: [docs/how-it-works.md](docs/how-it-works.md). License: GPL-2.0.
